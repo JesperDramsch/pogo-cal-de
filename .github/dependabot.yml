@@ -1,0 +1,20 @@
+# Monthly, grouped updates for the actions in .github/workflows, skipping
+# releases younger than a week. This repo has no package manifest, so actions are
+# the only ecosystem. Security updates open as soon as an advisory lands.
+# Options: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
